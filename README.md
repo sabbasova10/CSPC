@@ -354,3 +354,17 @@ yes
 - Frequency-domain band-pass filtering (0.5–10 Hz) removes low-frequency ocean microseisms (0.1–0.4 Hz) and slow surface waves, isolating clean P- and S-wave arrivals on the vertical and horizontal channels respectively.
 - Smoothing envelopes with a 0.5 s window balances noise suppression against time resolution, whereas 0.05 s leaves rapid carrier oscillations and 5 s smears energy forward and backward in time and corrupts tP.
 - Picking arrival onsets rather than envelope peaks avoids overestimating tS - tP, and converting raw velocity from m/s to cm/s before applying the logarithmic attenuation correction yields consistent distance and magnitude estimates across both earthquakes (seismogram_B closer at 156.07 km, seismogram_A stronger at M = 6.66).
+
+- **Bonus (Smartphone Seismometer — `phyphox`):**
+  - **Time grid & spectrum:** np.diff(t) shows slightly uneven sampling intervals (min = 0.00163 s, max = 0.01078 s, mean = 0.00201 s, fs ≈ 497 Hz), resampled onto an even grid with np.interp. The raw FFT spectrum shows a strong spike at 0 Hz (~9.97 m/s^2) corresponding to Earth's constant gravitational acceleration.
+  - **Detected drops (0.5 L bottle, 1–40 Hz filter, 0.3 s envelope):**
+
+| Drop | Height (cm) | Time (s) | Peak Envelope A (m/s^2) | Energy mgh (J) | log10(mgh) | M_phone |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 1 | 10 | 11.14 | 0.18836 | 0.4905 | -0.3094 | 0.0000 |
+| 2 | 20 | 16.37 | 0.25474 | 0.9810 | -0.0083 | 0.1311 |
+| 3 | 40 | 20.84 | 0.17889 | 1.9620 | 0.2927 | -0.0224 |
+| 4 | 80 | 24.55 | 0.35094 | 3.9240 | 0.5937 | 0.2702 |
+
+  - **Observations & relation to Step 8:** Overall, M_phone increases linearly with log10(mgh) from 10 cm  to 80 cm , mirroring the logarithmic earthquake magnitude scale in Step 8 , where multiplying source energy by a constant factor adds a constant step in magnitude. 
+  - Drop 3 (40 cm) dips below the trend because the bottle was dropped close to the phone without a `+log10(R)` distance correction, so minor variations in landing angle (in this case bottle lands on the bottom) or a few centimeters shift in impact distance reduce the vertical floor wave reaching the sensor.
