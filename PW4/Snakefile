@@ -1,0 +1,39 @@
+rule all:
+    input:
+        "results/A_metrics.csv",
+        "results/corelation.png",
+        "results/linear_residuals.png",
+        "results/poly_degrees.png",
+        "results/knn_sweep.png",
+        "results/tree_depth.png",
+        "results/feature_importance.png",
+        "results/B_agreement.csv",
+        "results/scree.png",
+        "results/pc1_pc2.png",
+        "results/inertia.png",
+        "results/B5_clusters_pc1_pc2.png"
+
+rule fetch:
+    output: "data/concrete.csv"
+    shell: 'python "Lab A/fetch_concrete.py"'
+
+rule session_a:
+    input: "data/concrete.csv"
+    output:
+        "results/A_metrics.csv",
+        "results/corelation.png",
+        "results/linear_residuals.png",
+        "results/poly_degrees.png",
+        "results/knn_sweep.png",
+        "results/tree_depth.png",
+        "results/feature_importance.png"
+    shell: 'python "Lab A/sessionA.py"'
+
+rule session_b:
+    output:
+        "results/B_agreement.csv",
+        "results/scree.png",
+        "results/pc1_pc2.png",
+        "results/inertia.png",
+        "results/B5_clusters_pc1_pc2.png"
+    shell: 'python "Lab B/sessionB.py"'

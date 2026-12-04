@@ -3,3 +3,5 @@ __pycache__
 *.png
 .snakemake
 .vscode
+data/
+results/
