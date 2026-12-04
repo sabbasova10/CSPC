@@ -34,12 +34,14 @@ amp[0] /= 2
 
 fig, ax = plt.subplots(figsize=(9, 4))
 pos = f >= 0
-ax.plot(f[pos], amp[pos], linewidth=0.8)
-ax.set_xlim(0, 50)
+ax.semilogy(f[pos], amp[pos], linewidth=0.8) # since the amplitudes of recording is too small in scale
+ax.set_xlim(-1, 50)
+ax.plot(0, amp[0], "ro", label=f"0 Hz gravity = {amp[0]:.2f} m/s^2")
 ax.set_xlabel("Frequency (Hz)")
 ax.set_ylabel("Amplitude (m/s^2)")
 ax.set_title("Phone Z-Acceleration Spectrum (0 Hz Gravity Peak)")
 ax.grid(True, linestyle="--", alpha=0.5)
+ax.legend()
 plt.tight_layout()
 fig.savefig("results/bonus_spectrum.png", dpi=150)
 plt.show()
