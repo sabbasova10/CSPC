@@ -65,3 +65,35 @@ fig.savefig("results/bonus_drops.png", dpi=150)
 plt.show()
 
 
+heights = np.array([0.10, 0.20, 0.40, 0.80])  # m
+m = 0.5   # kg (0.5 L water bottle)
+g = 9.81  # m/s^2
+energy = m * g * heights
+log_energy = np.log10(energy)
+
+A = env[peaks]
+M_phone = np.log10(A / A[0])
+
+results_df = pd.DataFrame({
+    "Drop": [1, 2, 3, 4],
+    "Height_cm": heights * 100,
+    "Time_s": np.round(t_even[peaks], 2),
+    "Peak_A": np.round(A, 5),
+    "Energy_J": np.round(energy, 4),
+    "log10_E": np.round(log_energy, 4),
+    "M_phone": np.round(M_phone, 4),
+})
+results_df.to_csv("results/bonus_drops.csv", index=False)
+print(results_df.to_string(index=False))
+
+fig, ax = plt.subplots(figsize=(7, 5))
+ax.plot(log_energy, M_phone, "o-", linewidth=1.5, markersize=7)
+for i, h_cm in enumerate(heights * 100):
+    ax.annotate(f"{h_cm:.0f} cm", (log_energy[i], M_phone[i]), textcoords="offset points", xytext=(6, 5))
+ax.set_xlabel("log10(mgh) [log10(J)]")
+ax.set_ylabel("M_phone = log10(A / A1)")
+ax.set_title("Phone Magnitude vs. Drop Potential Energy")
+ax.grid(True, linestyle="--", alpha=0.5)
+plt.tight_layout()
+fig.savefig("results/bonus_magnitude.png", dpi=150)
+plt.show()
